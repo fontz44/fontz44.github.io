@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="资谨铭的项目作品：奥卡姆 Occam 个人智能体与本站说明。">
+  <meta name="theme-color" content="#FAFAF8">
+  <title>项目 · 资谨铭</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/scifi.css">
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="index.html">资谨铭<span class="dot">·</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于</a>
+        <a href="projects.html" aria-current="page">项目</a>
+        <a href="contact.html">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">项目 · 作品与说明</p>
+        <h1>奥卡姆 Occam</h1>
+        <p class="sub">如无必要，勿增实体。一个内嵌于网页、完全本地运行的个人智能体。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="purpose-title">
+      <div class="wrap">
+        <p class="eyebrow">00 · 项目说明</p>
+        <h2 class="section-title" id="purpose-title">这个网页，为什么存在</h2>
+        <div class="purpose">
+          <p>本网站为 Python 期末网页设计作品，目的有三：其一，以“大道至简”为设计哲学，完成一次纯 HTML、CSS、JavaScript 的静态网站实践——无构建依赖、双击即开、本地运行；其二，以非欧氏几何为视觉母题，尝试把数学之美引入网页设计；其三，作为个人介绍与作品展示的载体，把介绍、经历、项目、联系方式组织为四个互链页面</p>
+        </div>
+        <div class="divider" aria-hidden="true">
+          <svg viewBox="0 0 320 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M0 12h104"></path>
+            <path d="M216 12h104"></path>
+            <circle cx="160" cy="12" r="10"></circle>
+            <path d="M151 7c12 2 18 8 18 10M169 17c-12-2-18-8-18-10"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="agent-title">
+      <div class="wrap">
+        <p class="eyebrow">01 · 个人智能体</p>
+        <h2 class="section-title" id="agent-title">问 · 行 · 记 · 学</h2>
+        <p class="lead">四个模块全部真实可用：问答来自本地知识库，任务、笔记与学习进度保存在你的浏览器里。页面不发起任何网络请求。</p>
+
+        <div class="occam" id="occam">
+          <div class="occam-head">
+            <div class="occam-title">
+              <h3>奥卡姆 Occam</h3>
+              <span>如无必要，勿增实体</span>
+            </div>
+            <button class="ghost-btn" id="export-data" type="button">导出 JSON 备份</button>
+          </div>
+
+          <div class="occam-tabs" role="tablist" aria-label="奥卡姆功能">
+            <button class="tab" role="tab" id="tab-ask" aria-selected="true" aria-controls="panel-ask" data-tab="ask" type="button">问 · 咨询意见</button>
+            <button class="tab" role="tab" id="tab-plan" aria-selected="false" aria-controls="panel-plan" data-tab="plan" tabindex="-1" type="button">行 · 计划日程</button>
+            <button class="tab" role="tab" id="tab-note" aria-selected="false" aria-controls="panel-note" data-tab="note" tabindex="-1" type="button">记 · 心得笔记</button>
+            <button class="tab" role="tab" id="tab-study" aria-selected="false" aria-controls="panel-study" data-tab="study" tabindex="-1" type="button">学 · 多维学习</button>
+          </div>
+
+          <div class="panel active" role="tabpanel" id="panel-ask" aria-labelledby="tab-ask">
+            <div class="panel-head">
+              <h4>问</h4>
+              <p>先结论，后理由，最多三条。</p>
+            </div>
+            <div class="chips" id="quick-questions" aria-label="高频问题">
+              <button class="chip" type="button" data-q="如何建立一套有效的学习方法？">学习方法</button>
+              <button class="chip" type="button" data-q="考研应该怎么规划？">考研规划</button>
+              <button class="chip" type="button" data-q="电赛怎么备赛？">电赛备赛</button>
+              <button class="chip" type="button" data-q="编程入门从哪里开始？">编程入门</button>
+            </div>
+            <div class="chat-log" id="chat-log" aria-live="polite"></div>
+            <form class="chat-form" id="chat-form">
+              <input id="chat-input" type="text" placeholder="问点什么：学习方法、考研规划、电赛备赛、编程入门……" autocomplete="off" aria-label="向奥卡姆提问">
+              <button type="submit">发送</button>
+            </form>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-plan" aria-labelledby="tab-plan">
+            <div class="panel-head">
+              <h4>行</h4>
+              <p>周视图＋待办清单，点日期可预填。</p>
+            </div>
+            <div class="planner">
+              <div>
+                <div class="week-nav">
+                  <button class="icon-btn" id="week-prev" type="button" aria-label="上一周">‹</button>
+                  <span id="week-label"></span>
+                  <button class="icon-btn" id="week-next" type="button" aria-label="下一周">›</button>
+                </div>
+                <div class="week" id="week-view"></div>
+                <div class="data-foot">
+                  <button class="ghost-btn" id="import-milestones" type="button">一键导入四年里程碑</button>
+                  <span id="week-hint">点击日期预填任务</span>
+                </div>
+              </div>
+              <div>
+                <form class="task-form" id="task-form">
+                  <input id="task-input" type="text" placeholder="新增任务……" autocomplete="off" required aria-label="任务内容">
+                  <input id="task-date" type="date" aria-label="任务日期（可选）">
+                  <button type="submit">添加</button>
+                </form>
+                <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-note" aria-labelledby="tab-note">
+            <div class="panel-head">
+              <h4>记</h4>
+              <p>极简笔记流，带时间戳与话题标签。</p>
+            </div>
+            <form class="note-form" id="note-form">
+              <textarea id="note-input" placeholder="记一条心得……" aria-label="心得内容"></textarea>
+              <div class="tag-picker" id="tag-picker" aria-label="选择话题标签">
+                <button class="chip" type="button" data-tag="#高数" aria-pressed="false">#高数</button>
+                <button class="chip" type="button" data-tag="#C语言" aria-pressed="false">#C语言</button>
+                <button class="chip" type="button" data-tag="#Python" aria-pressed="false">#Python</button>
+                <button class="chip" type="button" data-tag="#AI" aria-pressed="false">#AI</button>
+                <button class="chip" type="button" data-tag="#读书" aria-pressed="false">#读书</button>
+              </div>
+              <div class="note-actions">
+                <span class="small muted">保存于本机 localStorage</span>
+                <button class="primary-btn" type="submit">记下</button>
+              </div>
+            </form>
+            <ul class="note-list" id="note-list" aria-live="polite"></ul>
+          </div>
+
+          <div class="panel" role="tabpanel" id="panel-study" aria-labelledby="tab-study">
+            <div class="panel-head">
+              <h4>学</h4>
+              <p>双曲空间放射星图：通信工程主线居中，AI（含智能信号处理）与人文两翼展开。</p>
+            </div>
+            <div class="study">
+              <div class="star-map-wrap">
+                <canvas id="star-map" tabindex="0" aria-label="多维学习星图：点击或按左右方向键切换节点"></canvas>
+                <span class="map-hint">点击节点，查看状态与进度</span>
+              </div>
+              <div class="node-info" id="node-info">
+                <span class="status" id="node-status">主线</span>
+                <h5 id="node-name">通信工程</h5>
+                <p id="node-desc">无线通信与信号处理的主轴，面向 5G/6G。</p>
+                <div class="progress-row">
+                  <span>进度</span>
+                  <strong id="node-percent">40%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-bar" id="node-bar"></div></div>
+                <input type="range" id="node-range" min="0" max="100" step="1" value="40" aria-label="调整节点学习进度">
+                <p class="hint">拖动进度条，数据会保存在本机 localStorage，刷新后仍在。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="small muted" style="margin-top:16px">数据要求：全部数据用 localStorage 本地持久化，不上传任何服务器，刷新不丢失；可一键导出 JSON 备份。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 资谨铭 · 大道至简</span>
+      <a href="mailto:flowman@qq.com">flowman@qq.com</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/agent.js"></script>
+  <script src="assets/motion.js"></script>
+</body>
+</html>

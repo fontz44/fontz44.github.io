@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="联系资谨铭：公开邮箱与 GitHub。">
+  <meta name="theme-color" content="#FAFAF8">
+  <title>联系 · 资谨铭</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/scifi.css">
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="index.html">资谨铭<span class="dot">·</span></a>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于</a>
+        <a href="projects.html">项目</a>
+        <a href="contact.html" aria-current="page">联系</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <p class="eyebrow">联系 · 保持简单</p>
+        <h1>写一封信</h1>
+        <p class="sub">公开邮箱与 GitHub。页面极简，不收集任何信息。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="contact-card">
+          <div class="contact-inner">
+            <p class="contact-label">公开邮箱</p>
+            <a class="mail" href="mailto:flowman@qq.com">flowman@qq.com</a>
+            <div class="contact-actions">
+              <button class="primary-btn" id="copy-email" type="button">一键复制邮箱</button>
+              <a class="ghost-btn" href="mailto:flowman@qq.com" style="text-decoration:none;display:inline-flex;align-items:center">直接写信</a>
+            </div>
+
+            <div class="contact-divider" aria-hidden="true"></div>
+
+            <!-- GitHub：fontz44 -->
+            <a class="github-link" href="https://github.com/fontz44" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M9 19c-4 1.2-4-2-6-2.5M15 21v-3.2c0-.9.1-1.3-.5-1.9 2.8-.3 5.5-1.4 5.5-6.1 0-1.3-.5-2.4-1.3-3.3.1-.4.5-1.6-.1-3.2 0 0-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 3 5.4 3.3 5.4 3.3c-.6 1.6-.2 2.8-.1 3.2A4.8 4.8 0 0 0 4 9.8c0 4.7 2.7 5.8 5.5 6.1-.4.4-.6.9-.6 1.5V21"></path>
+              </svg>
+              <span>github.com/fontz44 · 新窗口打开</span>
+            </a>
+
+            <p class="closing">信之所向，简以至远。欢迎来信。</p>
+          </div>
+        </div>
+        <div class="divider" aria-hidden="true">
+          <svg viewBox="0 0 320 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M0 12h104"></path>
+            <path d="M216 12h104"></path>
+            <circle cx="160" cy="12" r="10"></circle>
+            <path d="M151 7c12 2 18 8 18 10M169 17c-12-2-18-8-18-10"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 资谨铭 · 大道至简</span>
+      <a href="mailto:flowman@qq.com">flowman@qq.com</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      var email = 'flowman@qq.com';
+      var button = document.getElementById('copy-email');
+      var toastEl = document.getElementById('toast');
+      var timer = 0;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        if (timer) window.clearTimeout(timer);
+        timer = window.setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2000);
+      }
+
+      function fallbackCopy() {
+        var area = document.createElement('textarea');
+        area.value = email;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.left = '-9999px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        var ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        showToast(ok ? '邮箱已复制' : '复制失败，请手动选择邮箱');
+      }
+
+      if (button) {
+        button.addEventListener('click', function () {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(email).then(function () {
+              showToast('邮箱已复制');
+            }, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+    })();
+  </script>
+  <script src="assets/motion.js"></script>
+</body>
+</html>
