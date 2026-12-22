@@ -290,6 +290,18 @@ main {
   letter-spacing: 0.26em;
 }
 
+.hero-cta {
+  margin: 30px 0 0;
+}
+
+.hero-cta .ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  text-decoration: none;
+}
+
 .hero-note {
   margin-top: 40px;
   display: inline-flex;
